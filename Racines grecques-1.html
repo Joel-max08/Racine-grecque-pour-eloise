@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Racines grecques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning for a schoolboy: playful, rewarding, never babyish
+   IDEA a black-figure Greek vase and an Odyssey: terracotta fields, meanders, islands, monsters
+   PICTURE the live game: the sea map with the ship, the monster arena, the flipping card
+   COLOUR terracotta #c4572a dominant, vase black support, olive for right, Aegean blue for sea and focus
+   TYPE Marcellus (carved capitals) + Nunito
+   LAYOUT terracotta header with rank and progress, tabs, one game panel; phone stacks to one column */
+:root{color-scheme:light dark;--bg:light-dark(#fbf4ea,#15100d);--ink:light-dark(#1c1512,#f3e7d8);--soft:light-dark(#6b5a4c,#bfae9c);--panel:light-dark(#ffffff,#221a15);--line:light-dark(#e3d1bd,#3d3028);--terra:#c4572a;--terraSoft:light-dark(#f6dfcc,#3f2216);--vase:#1c1512;--olive:light-dark(#4a7a1a,#a5cc63);--oliveBg:light-dark(#e6f1d6,#26351a);--red:light-dark(#b3261e,#ff8f84);--redBg:light-dark(#fbe0dc,#3e1a16);--blue:light-dark(#1d5fa6,#8cbcf0);--sea:light-dark(#bfe0ef,#123247);--wave:light-dark(#8cc4dd,#2a5a78);--sand:light-dark(#ecd29b,#8a7146);--shadow:light-dark(rgba(28,21,18,.15),rgba(0,0,0,.45))}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,.card:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.top{background:var(--terra);color:var(--vase)}
+.head{position:relative;max-width:980px;margin:0 auto;padding:20px 16px 12px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+h1{font:400 clamp(32px,6vw,46px)/1.05 Marcellus,Georgia,serif;letter-spacing:-.01em;margin:0}
+.sub{margin:6px 0 0;font-weight:600}
+.stats{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;font-size:14px;font-weight:700}
+.st{width:118px}
+.st b{font-size:16px;font-weight:800}
+.meter{height:8px;background:color-mix(in srgb,var(--vase) 22%,transparent);border-radius:6px;overflow:hidden;margin-top:4px}
+.meter i{display:block;height:100%;background:var(--vase);border-radius:6px;transition:width .4s}
+.sndb{background:transparent;border:2px solid var(--vase);color:var(--vase);border-radius:10px;padding:4px 10px;min-height:40px;font-weight:800;font-size:14px}
+nav{max-width:980px;margin:0 auto;padding:0 16px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--vase);font-weight:800;padding:10px 14px;border-radius:12px 12px 0 0;min-height:44px;display:flex;align-items:center}
+nav a:hover{background:color-mix(in srgb,var(--vase) 12%,transparent)}
+nav a[aria-current=page]{background:var(--vase);color:#f0b48f}
+.meander{height:20px;background:var(--vase) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='20' viewBox='0 0 26 20'%3E%3Cpath d='M0 16.5H19.5V3.5H6.5V12.5H14.5V7.5H10.5M19.5 16.5H26' fill='none' stroke='%23c4572a' stroke-width='2.4'/%3E%3C/svg%3E") repeat-x center/26px 20px}
+main{max-width:780px;margin:0 auto;padding:24px 16px 56px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.meta{color:var(--soft);font-weight:600;font-size:15px}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:6px 12px;min-height:44px;font-weight:700;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{border:2px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 20px;min-height:48px;font-weight:800}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.ok{background:var(--olive);border-color:var(--olive);color:var(--bg)}
+.btn.ko{background:transparent;border-color:var(--red);color:var(--red)}
+.btn:disabled{opacity:.35;cursor:default}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+mark{background:none;color:var(--terra);border-bottom:3px solid;font-weight:inherit}
+mark.m1{color:var(--blue)}
+mark.m2{color:var(--olive)}
+.front mark.m0{color:#fff}.front mark.m1{color:#8cbcf0}.front mark.m2{color:#b9db8a}
+.back mark.m0{color:#fff}.back mark.m1{color:#0b2d55}.back mark.m2{color:#22400b}
+.card{perspective:1400px;cursor:pointer;border-radius:22px}
+.inner{display:grid;transition:transform .55s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.card.flipped .inner{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:36px 26px 26px;min-height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden}
+.front{background:var(--vase);color:#e98a5a}
+.back{background:var(--terra);color:var(--vase);transform:rotateY(180deg)}
+.face::before,.face::after{content:"";position:absolute;left:0;right:0;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='16' viewBox='0 0 22 16'%3E%3Cpath d='M0 13.5H16.5V2.5H5.5V10H12V6H9M16.5 13.5H22' fill='none' stroke='%23c4572a' stroke-width='2'/%3E%3C/svg%3E") repeat-x center/22px 16px}
+.back::before,.back::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='16' viewBox='0 0 22 16'%3E%3Cpath d='M0 13.5H16.5V2.5H5.5V10H12V6H9M16.5 13.5H22' fill='none' stroke='%231c1512' stroke-width='2'/%3E%3C/svg%3E")}
+.face::before{top:10px}.face::after{bottom:10px}
+.big{font:400 clamp(36px,8vw,56px)/1.08 Marcellus,Georgia,serif;text-wrap:balance;overflow-wrap:anywhere}
+.big.mean{font-size:clamp(30px,6vw,44px)}
+.big.sm{font-size:clamp(28px,5vw,36px)}
+.dbig{font-size:clamp(19px,3.2vw,23px);font-weight:700;margin:12px 0 0;max-width:560px;text-wrap:balance}
+.hint{margin:14px 0 0;font-weight:600;color:#c9a58c}
+.tap{position:absolute;bottom:32px;font-size:14px;color:#a98c78}
+.face .why{color:inherit;opacity:.85;margin:10px 0 0}
+.fam{margin:6px 0 0;font-size:15px;font-weight:600}
+.ex{list-style:none;padding:0;margin:16px 0 4px;text-align:left;max-width:540px;width:100%}
+.ex li{padding:6px 0;border-top:1px solid color-mix(in srgb,var(--vase) 25%,transparent);font-size:16px}
+.panel{background:var(--panel);border:2px solid var(--line);border-radius:22px;padding:clamp(18px,4vw,30px)}
+.q{font:400 clamp(22px,4.2vw,30px)/1.22 Marcellus,Georgia,serif;margin:0 0 18px;text-wrap:balance}
+.q.sm{font-size:22px}
+.rt{font-family:Marcellus,Georgia,serif;font-weight:400;color:var(--terra);white-space:nowrap}
+.why{color:var(--soft);font-weight:600}
+.why .rt{color:inherit}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.opt{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:10px 14px;min-height:58px;text-align:left;font-weight:700;display:flex;gap:10px;align-items:center}
+.opt span{overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt kbd{flex:none;width:26px;height:26px;border-radius:7px;background:var(--terraSoft);display:grid;place-items:center;font:800 13px Nunito,sans-serif}
+.opt.good{background:var(--oliveBg);border-color:var(--olive)}
+.opt.bad{background:var(--redBg);border-color:var(--red)}
+.opt:disabled{cursor:default}
+.typed{display:flex;flex-wrap:wrap;gap:10px}
+.typed input{flex:1 1 220px;font:400 24px Marcellus,Georgia,serif;padding:8px 14px;min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+.typed input.good{border-color:var(--olive);background:var(--oliveBg)}
+.typed input.bad{border-color:var(--red);background:var(--redBg)}
+.fb{margin-top:16px;padding:12px 16px;border-radius:14px;font-weight:600;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.fb.good{background:var(--oliveBg)}.fb.bad{background:var(--redBg)}
+.fb>span{flex:1 1 260px}
+.intro{text-align:center}
+.tag{display:inline-block;background:var(--terra);color:var(--vase);font-weight:800;border-radius:8px;padding:3px 10px;font-size:14px;margin-bottom:10px}
+.intro .q{margin:10px 0 6px}
+.ex2{list-style:none;padding:0;margin:12px auto;text-align:left;max-width:520px}
+.ex2 li{padding:6px 0;border-top:1px solid var(--line)}
+.mapbox{border-radius:18px;overflow:hidden;margin-bottom:14px;border:2px solid var(--line)}
+.sea{display:block;width:100%;height:auto}
+.ship{transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.ith{font:17px Marcellus,Georgia,serif;fill:var(--ink)}
+.score{font:400 clamp(56px,12vw,84px)/1 Marcellus,Georgia,serif;color:var(--terra)}
+.center{text-align:center}
+.h3{font:400 22px Marcellus,Georgia,serif;margin:18px 0 0;text-align:left}
+.review{margin:8px 0 0;padding:0;list-style:none;text-align:left}
+.review li{padding:8px 0;border-top:1px solid var(--line);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{border:2px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 16px;min-height:46px;font:400 20px Marcellus,Georgia,serif}
+.chip.sel,.dopt.sel{border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 30%,transparent)}
+.chip.ok,.dopt.ok{background:var(--oliveBg);border-color:var(--olive);cursor:default}
+.chip.no,.dopt.no{background:var(--redBg);border-color:var(--red)}
+.chip em,.dopt em{font:800 13px Nunito,sans-serif;background:var(--olive);color:var(--bg);border-radius:50%;width:22px;height:22px;display:inline-grid;place-items:center;margin-right:8px;vertical-align:2px}
+.dlist{display:grid;gap:8px}
+.dopt{text-align:left;border:2px solid var(--line);background:var(--panel);border-radius:12px;padding:10px 14px;min-height:48px;font-weight:600}
+.dopt b{font:400 19px Marcellus,Georgia,serif}
+.arena,.fight{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:22px;align-items:center}
+.fight{margin-bottom:12px}
+.mon svg{width:100%;height:auto;display:block;max-height:230px}
+.bn{font:400 26px Marcellus,Georgia,serif;margin:0 0 6px}
+.hpbar{height:16px;border-radius:8px;background:var(--line);overflow:hidden}
+.hpbar i{display:block;height:100%;background:var(--red);transition:width .4s}
+.shields{display:flex;gap:6px;margin-top:10px}
+.shd{width:24px;height:28px;fill:var(--blue)}
+.shd.lost{fill:var(--line)}
+.hit{animation:shake .45s}
+.hurt{animation:hurt .5s}
+@keyframes shake{20%{transform:translateX(-10px) rotate(-3deg);filter:brightness(1.6)}40%{transform:translateX(9px) rotate(2deg)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@keyframes hurt{30%{background:var(--redBg);transform:translateX(6px)}60%{transform:translateX(-5px)}}
+.trophies{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.trophies span{border:2px dashed var(--line);border-radius:10px;padding:4px 10px;font-size:14px;font-weight:700;color:var(--soft)}
+.trophies .won{border-style:solid;border-color:var(--olive);color:var(--olive)}
+.stmt{font:400 clamp(21px,4vw,30px)/1.3 Marcellus,Georgia,serif;text-align:center;min-height:160px;display:grid;place-items:center;padding:16px;border-radius:18px;background:var(--terraSoft);text-wrap:balance}
+.stmt.flash-g{box-shadow:inset 0 0 0 4px var(--olive)}.stmt.flash-b{box-shadow:inset 0 0 0 4px var(--red)}
+.tbar{height:12px;border-radius:8px;background:var(--line);overflow:hidden;margin-bottom:12px}
+.tbar i{display:block;height:100%;background:var(--terra)}
+.vf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.vf .btn{min-height:72px;font-size:22px}
+.words{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.word{font:400 clamp(20px,3.6vw,26px)/1.2 Marcellus,Georgia,serif;min-height:76px;justify-content:center;text-align:center;flex-direction:column;gap:2px}
+.word small{font:600 14px Nunito,sans-serif;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.tile{aspect-ratio:5/4;border-radius:14px;border:0;padding:8px;font-weight:800;font-size:clamp(14px,2.6vw,18px);line-height:1.2;overflow-wrap:anywhere;background:var(--vase) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='16' viewBox='0 0 22 16'%3E%3Cpath d='M0 13.5H16.5V2.5H5.5V10H12V6H9M16.5 13.5H22' fill='none' stroke='%23c4572a' stroke-width='2'/%3E%3C/svg%3E") repeat center/22px 16px;color:transparent}
+.grid.long .tile{aspect-ratio:auto;min-height:118px;font-size:14px;font-weight:700}
+.tile.open{background:var(--panel);color:var(--ink);box-shadow:inset 0 0 0 3px var(--terra)}
+.tile.r.open,.tile.r.found{font:400 clamp(16px,3vw,21px)/1.15 Marcellus,Georgia,serif}
+.tile.found{background:var(--oliveBg);color:var(--ink);box-shadow:inset 0 0 0 3px var(--olive);cursor:default}
+.tile.miss{box-shadow:inset 0 0 0 3px var(--red)}
+.branch{width:100%;height:auto;display:block;max-height:110px}
+.leaf{fill:var(--olive);transition:transform .6s,opacity .6s;transform-box:fill-box;transform-origin:center}
+.leaf.gone{opacity:.12;transform:translateY(24px) rotate(40deg)}
+.slots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:14px 0}
+.slots span{width:clamp(24px,6vw,36px);height:clamp(36px,8vw,46px);border-bottom:3px solid var(--ink);display:grid;place-items:center;font:400 clamp(22px,5vw,30px) Marcellus,Georgia,serif}
+.slots span.rev{color:var(--red)}
+.def{font-size:18px;font-weight:700;text-align:center;margin:4px auto 0;max-width:560px}
+.keys{display:grid;gap:6px;margin-top:14px}
+.krow{display:flex;justify-content:center;gap:6px}
+.key{flex:0 1 46px;min-height:48px;border-radius:10px;border:2px solid var(--line);background:var(--panel);font-weight:800}
+.key.in{background:var(--oliveBg);border-color:var(--olive)}
+.key.out{background:var(--redBg);border-color:var(--red);opacity:.6}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.tools input{flex:1 1 220px;font:inherit;font-size:16px;padding:10px 14px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink)}
+.root{border-top:2px solid var(--line);padding:14px 0}
+.rh{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.rh label{display:flex;gap:10px;align-items:baseline;cursor:pointer}
+.rh input{width:20px;height:20px;accent-color:var(--terra);transform:translateY(3px)}
+.rh .rt{font-size:24px;white-space:normal}
+.rh .mean{font-weight:800}
+.only{margin-left:auto;background:transparent;border:2px solid var(--line);border-radius:10px;padding:4px 10px;min-height:40px;font-size:14px;font-weight:700}
+dl{margin:8px 0 0 30px;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;font-size:16px}
+dt{font-weight:800}dd{margin:0;color:var(--soft)}
+.dots5{display:inline-flex;gap:3px;margin-left:8px;vertical-align:middle}
+.dots5 i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots5 i.f{background:var(--olive)}
+.empty{padding:28px;text-align:center;font-weight:600}
+.empty a{color:var(--terra)}
+.note{color:var(--soft);font-size:14px;margin:12px 0 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;background:var(--vase);color:#f6c3a3;padding:10px 18px;border-radius:12px;font-weight:800;transition:opacity .3s,transform .3s;z-index:9;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.cf{position:fixed;top:-16px;width:9px;height:14px;z-index:8;pointer-events:none;animation:fall 2.3s linear forwards}
+@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+@media(max-width:600px){.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px;width:100%}.st{width:auto}.st b{font-size:15px}#days:empty{display:none}#days{grid-column:1/-1}.sndb{position:absolute;top:16px;right:16px;min-height:44px}h1{padding-right:96px}.opts,.words{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid.long{grid-template-columns:repeat(2,minmax(0,1fr))}.face{min-height:290px}dl{grid-template-columns:minmax(0,1fr);margin-left:0}dd{margin-bottom:6px}.key{min-height:44px}.krow{gap:4px}.arena{grid-template-columns:minmax(0,1fr)}.arena .mon{max-width:200px;margin:0 auto}.fight{grid-template-columns:110px minmax(0,1fr);gap:14px}.bn{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.inner,.leaf,.meter i,.ship,.hpbar i{transition:none}.hit,.hurt{animation:none}.cf{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="head">
+    <div>
+      <h1>Racines grecques</h1>
+      <p class="sub" id="sub">De GÉRONT- à -LOG-</p>
+    </div>
+    <div class="stats">
+      <div class="st"><b id="rank">Élève</b> · <span id="xp">0 XP</span><div class="meter"><i id="xpm" style="width:0"></i></div></div>
+      <div class="st" title="Racines bien sues (niveau 3 ou plus)"><span id="nr">0/23 racines</span><div class="meter"><i id="nrm" style="width:0"></i></div></div>
+      <div class="st" title="Mots bien sus (niveau 3 ou plus)"><span id="nw">0/96 mots</span><div class="meter"><i id="nwm" style="width:0"></i></div></div>
+      <span id="days"></span>
+      <button class="sndb" id="snd" aria-pressed="true">Son : oui</button>
+    </div>
+  </div>
+  <nav id="nav" aria-label="Jeux"></nav>
+  <div class="meander" aria-hidden="true"></div>
+</header>
+<main id="game" aria-live="polite"></main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+{
+const D=[
+{id:'geront',r:'GÉRONT(O)-',k:'GÉRONT(O)-',s:'vieillard',w:[['gériatrie','médecine de la vieillesse'],['gérontologie','étude de la vieillesse'],['gérontocratie','gouvernement, domination exercée par les vieillards']]},
+{id:'glyc',r:'GLYC(O)-, GLUC(O)-',k:'GLYC(O)-',s:'doux',w:[['glucide','substance organique composée uniquement de carbone, d\'hydrogène et d\'oxygène'],['glucose','glucide très répandu dans la nature, source d\'énergie essentielle de l\'organisme'],['glycémie','taux de glucose dans le sang'],['hypoglycémie','insuffisance du taux de sucre dans le sang (contraire : hyperglycémie)']]},
+{id:'gon',r:'-GON-',k:'-GON-',s:'angle',w:[['polygone','figure à plusieurs côtés et plusieurs angles'],['hexagone','polygone à six angles et six côtés'],['pentagone','polygone à cinq angles et cinq côtés'],['diagonale','en biais, obliquement']]},
+{id:'gramm',r:'GRAMM-',k:'GRAMM-',s:'lettre',w:[['idéogramme','signe représentatif d\'une idée'],['épigramme','petit poème satirique'],['grammaire','ensemble des règles à suivre pour parler ou écrire correctement une langue'],['grammairien','lettré qui fixe les règles du bon usage d\'une langue'],['monogramme','chiffre fait de la lettre initiale ou de plusieurs lettres d\'un nom entrelacées']]},
+{id:'graph',r:'GRAPH(O)-',k:'GRAPH(O)-',s:'écriture, description',w:[['graphologie','étude du graphisme, de l\'écriture'],['typographie','techniques pour reproduire des textes par l\'impression de caractères en relief'],['graphie','manière dont un mot est écrit'],['sismographe','instrument qui enregistre les mouvements de l\'écorce terrestre'],['calligraphie','art de bien former les caractères d\'écriture'],['orthographe','manière d\'écrire un mot considérée comme la seule correcte']]},
+{id:'gyn',r:'GYN(ÉCO)-',k:'GYN(ÉCO)-',s:'femme',w:[['androgyne','qui présente des caractères du sexe opposé'],['gynécée','appartement des femmes dans l\'Antiquité'],['misogyne','qui hait ou méprise les femmes'],['gynécologue','médecin spécialiste de l\'appareil génital féminin']]},
+{id:'gyro',r:'GYRO-',k:'GYRO-',s:'tourner, rond',w:[['gyrophare','lanterne rotative à feu clignotant sur le toit d\'un véhicule prioritaire'],['gyroscope','appareil qui tourne autour d\'un axe dont la direction ne change pas'],['gyre','une rotation']]},
+{id:'helio',r:'HÉLI(O)-',k:'HÉLI(O)-',s:'soleil',w:[['héliocentrique','mesuré par rapport au centre du soleil'],['héliothérapie','traitement de maladies par la lumière et la chaleur du soleil'],['héliotrope','plante à fleurs odorantes des régions chaudes (= tournesol)'],['héliogravure','procédé de photogravure en creux']]},
+{id:'helic',r:'HÉLIC(O)-',k:'HÉLIC(O)-',s:'hélice, courbe géométrique',w:[['hélicoïdal','en forme d\'hélice'],['hélicoptère','aéronef porté et propulsé par la rotation d\'une hélice']]},
+{id:'hem',r:'HÉMA-, HÉMAT(O)-, HÉMO-, -ÉM-',k:'HÉM(AT)O-',s:'sang',w:[['hématome','accumulation de sang dans un tissu'],['hématie','globule rouge du sang'],['hémophilie','maladie où le sang n\'arrive pas à coaguler'],['glycémie','taux de glucose dans le sang'],['anémie','appauvrissement du sang par manque de globules rouges, qui rend faible'],['hémorragie','fuite du sang hors d\'un vaisseau'],['hémostatique','qui arrête les hémorragies']]},
+{id:'hemi',r:'HÉMI-',k:'HÉMI-',s:'moitié',w:[['hémiplégie','paralysie d\'une moitié du corps'],['hémistiche','moitié d\'un vers'],['hémisphère','moitié d\'une sphère'],['hémicycle','espace, construction en demi-cercle']]},
+{id:'hetero',r:'HÉTÉRO-',k:'HÉTÉRO-',s:'autre',w:[['hétéroclite','dont les parties sont mal assorties'],['hétérogène','constitué d\'éléments différents (contraire : homogène)'],['hétérosexuel','attiré par les personnes de l\'autre sexe']]},
+{id:'hiero',r:'HIÉR(O)-',k:'HIÉR(O)-',s:'sacré',w:[['hiérarchie','organisation où chaque élément est au-dessus du suivant (d\'abord l\'ordre des chœurs des anges)'],['hiératique','majestueux, solennel'],['hiéroglyphe','caractère des anciennes écritures égyptiennes']]},
+{id:'hipp',r:'HIPP(O)-',k:'HIPP(O)-',s:'cheval',w:[['hippocampe','« cheval recourbé », de hippos et kampê (courbure)'],['hippodrome','champ de courses de chevaux'],['hippique','qui a rapport au cheval, à l\'équitation'],['hippophagique','qui vend de la viande de cheval']]},
+{id:'homo',r:'HOMO-',k:'HOMO-',s:'le même',w:[['homologue','équivalent, correspondant'],['homogène','constitué d\'éléments semblables (contraire : hétérogène)'],['homosexuel','attiré par les personnes du même sexe'],['homonyme','se dit de mots qui se prononcent pareil mais n\'ont pas le même sens']]},
+{id:'hydr',r:'HYDR(O)-',k:'HYDR(O)-',s:'eau',w:[['hydraulique','qui utilise l\'énergie de l\'eau'],['hydromel','boisson faite d\'eau et de miel'],['hydrophile','qui absorbe l\'eau'],['hydrocéphale','atteint d\'un épanchement de liquide à l\'intérieur du cerveau'],['hydratant','qui fixe l\'eau, qui permet l\'hydratation'],['hydrophobe','qui a une peur maladive de l\'eau']]},
+{id:'hyper',r:'HYPER-',k:'HYPER-',s:'au-dessus de',w:[['hypertension','tension artérielle supérieure à la normale'],['hyperglycémie','excès de sucre dans le sang'],['hypertrophier','se développer exagérément'],['hypermétrope','qui ne voit pas nettement les objets très rapprochés'],['hypersensible','d\'une sensibilité extrême']]},
+{id:'hypo',r:'HYPO-',k:'HYPO-',s:'au-dessous de',w:[['hypotension','tension artérielle inférieure à la normale'],['hypoglycémie','insuffisance du taux de sucre dans le sang (contraire : hyperglycémie)'],['hypothermie','température du corps au-dessous de la normale'],['hypocalorique','faible en calories'],['hypothèse','supposition']]},
+{id:'iatr',r:'-IATR-',k:'-IATR-',s:'médecin',w:[['psychiatre','médecin spécialiste des maladies mentales'],['pédiatre','médecin spécialiste des maladies de l\'enfant'],['gériatrie','médecine de la vieillesse']]},
+{id:'iso',r:'ISO-',k:'ISO-',s:'égal',w:[['isocèle','dont deux côtés sont égaux'],['isochrone','dont la durée est constante'],['isobare','qui relie, sur une carte, des points de même pression atmosphérique'],['isotherme','de même température']]},
+{id:'kilo',r:'KILO-',k:'KILO-',s:'mille',w:[['kilohertz','unité de fréquence valant mille hertz']]},
+{id:'lith',r:'LITH(O)-',k:'LITH(O)-',s:'pierre',w:[['lithographie','impression d\'un dessin tracé sur une pierre calcaire'],['aérolithe','fragment de corps céleste qui tombe sur la Terre'],['néolithique','relatif à l\'âge de la pierre polie']]},
+{id:'log',r:'-LOG-, LÉG-, LEX(ICO)-',k:'-LOG-, LEX-',s:'parole, discours',w:[['monologue','discours d\'une personne qui parle seule'],['néologisme','mot nouveau ou sens nouveau'],['idiolecte','façon de parler propre à une seule personne (de idios, « particulier »)'],['lecture','action de lire'],['lexique','ensemble des mots employés'],['dyslexie','trouble de la capacité de lire'],['logique','manière de raisonner'],['nécrologie','notice biographique sur une personne morte récemment'],['prologue','première partie d\'une pièce ou d\'un roman, qui raconte ce qui s\'est passé avant'],['logorrhée','flot de paroles inutiles'],['pathologie','science qui étudie les causes et les symptômes des maladies'],['trilogie','groupe de trois œuvres dont les histoires se suivent']]}
+];
+const EXTRA={'gériatrie':['iatr'],'gérontologie':['log'],'glycémie':['hem'],'hypoglycémie':['hypo','hem'],'hyperglycémie':['glyc','hem'],'graphologie':['log'],'gynécologue':['log'],'homologue':['log'],'lithographie':['graph']};
+const CONF=[['hipp','hypo','hyper'],['homo','hetero','iso'],['helio','helic','hemi','hem'],['gramm','graph','log'],['gyn','gyro','geront'],['glyc','hem','hydr'],['hydr','hypo','hyper'],['lith','log','iso']];
+
+const RB={};D.forEach(x=>RB[x.id]=x);
+const WM=new Map();
+D.forEach(x=>x.w.forEach(([m,d])=>{if(!WM.has(m))WM.set(m,{m,d,o:x.id,roots:new Set([x.id])});else WM.get(m).roots.add(x.id)}));
+for(const[m,ex]of Object.entries(EXTRA)){const w=WM.get(m);if(w)ex.forEach(i=>w.roots.add(i))}
+const WORDS=[...WM.values()];
+const STEM={geront:['géront','gér'],glyc:['glyc','gluc'],gon:['gon'],gramm:['gramm'],graph:['graph'],gyn:['gyn'],gyro:['gyr'],helio:['hélio'],helic:['hélic'],hem:['hémat','héma','hémo','ém'],hemi:['hémi'],hetero:['hétéro'],hiero:['hiér'],hipp:['hipp'],homo:['homo'],hydr:['hydr'],hyper:['hyper'],hypo:['hypo'],iatr:['iatr'],iso:['iso'],kilo:['kilo'],lith:['lith'],log:['log','lex','lect']};
+const G=document.getElementById('game');
+const $=s=>document.querySelector(s);
+const now=()=>Date.now();
+const rnd=n=>Math.floor(Math.random()*n);
+const pick=a=>a[rnd(a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/œ/g,'oe').toLowerCase();
+const confOf=id=>[...new Set(CONF.filter(g=>g.includes(id)).flat())].filter(x=>x!==id);
+function hl(w){const m=w.m,rs=[];let c=0;
+for(const r of[w.o,...[...w.roots].filter(x=>x!==w.o)]){for(const st of STEM[r]){let i=m.indexOf(st);while(i>=0&&rs.some(q=>i<q[1]&&i+st.length>q[0]))i=m.indexOf(st,i+1);if(i>=0){rs.push([i,i+st.length,c++]);break}}}
+rs.sort((a,b)=>a[0]-b[0]);let out='',p=0;for(const[a,b,k]of rs){out+=m.slice(p,a)+`<mark class="m${k%3}">${m.slice(a,b)}</mark>`;p=b}return out+m.slice(p)}
+const rootsTxt=w=>[...w.roots].map(r=>`<span class="rt">${RB[r].k}</span> = ${RB[r].s}`).join(' + ');
+const exR=x=>`<span class="rt">${x.k}</span> = ${x.s}. Exemples : ${x.w.slice(0,3).map(([m])=>`<b>${hl(WM.get(m))}</b>`).join(', ')}.`;
+const exW=w=>`<b>${hl(w)}</b> : ${w.d}. <span class="why">${rootsTxt(w)}</span>`;
+const fam=w=>WORDS.filter(v=>v!==w&&v.o===w.o);
+const near=w=>WORDS.filter(v=>v.o!==w.o&&confOf(w.o).includes(v.o));
+function uniq(list,key,n,ex){const seen=new Set(ex),out=[];for(const v of list){const kk=key(v);if(seen.has(kk))continue;seen.add(kk);out.push(v);if(out.length>=n)break}return out}
+function others(x,n,excl,key){const bad=new Set(excl||[x.id]);const conf=shuffle(confOf(x.id)).filter(()=>Math.random()<.6).map(i=>RB[i]);return uniq([...conf,...shuffle(D)].filter(y=>!bad.has(y.id)),y=>y[key],n,[x[key]])}
+function lev(a,b){const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[a.length][b.length]}
+
+let S={items:{},sel:D.map(x=>x.id),best:{chrono:0,memory:0,intrus:0,pendu:0},tab:'odyssee',xp:0,boss:0,days:[],sound:true};
+const KEY='racines-grecques-v2';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const box=k=>S.items[k]?S.items[k].b:-1;
+const poolR=()=>D.filter(x=>S.sel.includes(x.id));
+const poolW=()=>WORDS.filter(w=>S.sel.includes(w.o));
+const itR=x=>({k:'r:'+x.id,t:'r',x}),itW=w=>({k:'w:'+w.m,t:'w',w});
+const allItems=()=>[...poolR().map(itR),...poolW().map(itW)];
+const INT=[0,4*60e3,864e5,3*864e5,7*864e5,16*864e5];
+const RANKS=[[0,'Élève'],[150,'Scribe'],[400,'Hoplite'],[900,'Philosophe'],[1800,'Héros'],[3500,'Olympien']];
+const rankOf=x=>{let i=0;while(i+1<RANKS.length&&x>=RANKS[i+1][0])i++;return i};
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+function streakDays(){const d=new Date();if(!S.days.includes(dkey(d)))d.setDate(d.getDate()-1);let n=0;while(S.days.includes(dkey(d))){n++;d.setDate(d.getDate()-1)}return n}
+function rec(k,ok){const t=S.items[k]||(S.items[k]={b:0,ok:0,ko:0,due:0,last:0});if(ok){t.ok++;t.b=Math.min(5,t.b+1);addXP(10)}else{t.ko++;t.b=Math.max(0,t.b-2)}t.due=now()+(ok?INT[t.b]:60e3);t.last=now();const dk=dkey(new Date());if(!S.days.includes(dk))S.days=[...S.days,dk].slice(-90);save();hdr()}
+function addXP(n){const r0=rankOf(S.xp);S.xp+=n;const r1=rankOf(S.xp);if(r1>r0){toast(`Nouveau grade : ${RANKS[r1][1]} !`);confetti()}save();hdr()}
+function hdr(){const r=rankOf(S.xp),lo=RANKS[r][0],hi=RANKS[r+1]?RANKS[r+1][0]:0;$('#rank').textContent=RANKS[r][1];$('#xp').textContent=S.xp+' XP';$('#xpm').style.width=(hi?(S.xp-lo)/(hi-lo)*100:100)+'%';
+const nr=D.filter(x=>box('r:'+x.id)>=3).length,nw=WORDS.filter(w=>box('w:'+w.m)>=3).length;$('#nr').textContent=`${nr}/${D.length} racines`;$('#nw').textContent=`${nw}/${WORDS.length} mots`;$('#nrm').style.width=(nr/D.length*100)+'%';$('#nwm').style.width=(nw/WORDS.length*100)+'%';
+const sd=streakDays();$('#days').textContent=sd>1?`${sd} jours de suite`:'';const b=$('#snd');b.textContent='Son : '+(S.sound?'oui':'non');b.setAttribute('aria-pressed',S.sound)}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),1900)}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cs=['#c4572a','#1c1512','#4a7a1a','#1d5fa6','#e0b341'];for(let i=0;i<40;i++){const e=document.createElement('i');e.className='cf';e.style.left=Math.random()*100+'vw';e.style.background=pick(cs);e.style.animationDelay=Math.random()*.5+'s';e.style.animationDuration=1.8+Math.random()+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),3200)}}
+let AC=null;
+function sfx(t){if(!S.sound)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const seq={ok:[[660,.08],[880,.13]],ko:[[196,.2]],win:[[523,.1],[659,.1],[784,.1],[1047,.28]],hit:[[140,.14]]}[t];let tt=AC.currentTime;for(const[f,d]of seq){const o=AC.createOscillator(),g=AC.createGain();o.type=t==='ko'||t==='hit'?'square':'triangle';o.frequency.value=f;g.gain.setValueAtTime(.1,tt);g.gain.exponentialRampToValueAtTime(.001,tt+d);o.connect(g).connect(AC.destination);o.start(tt);o.stop(tt+d);tt+=d*.9}}catch(e){}}
+let TM=[],KH=null;
+const later=(f,ms)=>{const i=setTimeout(f,ms);TM.push(i);return i};
+const every=(f,ms)=>{const i=setInterval(f,ms);TM.push(i);return i};
+const stop=()=>{TM.forEach(i=>{clearTimeout(i);clearInterval(i)});TM=[];KH=null};
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return;if(KH&&KH(e))e.preventDefault()});
+function need(n,what){if((what==='w'?poolW():poolR()).length>=n)return true;G.innerHTML=`<div class="panel empty">Coche plus de racines dans la <a href="#fiche">fiche</a> pour jouer à ce jeu.</div>`;return false}
+function wItem(items,avoid){const c=items.length>1?items.filter(i=>i.k!==avoid):items;let tot=0;const ws=c.map(i=>{const t=S.items[i.k];const w=t?Math.max(.25,2-t.b*.35)+(t.due<=now()?.6:0):1.2;tot+=w;return w});let r=Math.random()*tot;for(let j=0;j<c.length;j++){r-=ws[j];if(r<=0)return c[j]}return c[c.length-1]}
+const BRAVO=['Bravo !','Exact !','Bien joué !','Parfait !','Oui !'];
+
+function mcq(p,right,wrongs,ex,k,long){const o=shuffle([right,...wrongs]);return{kind:'mcq',p,o,a:o.indexOf(right),ex,k,long}}
+const Q={
+rs:x=>mcq(`Que veut dire la racine <span class="rt">${x.k}</span> ?`,x.s,others(x,3,null,'s').map(y=>y.s),exR(x),'r:'+x.id),
+sr:x=>mcq(`Quelle racine veut dire « ${x.s} » ?`,x.k,others(x,3,null,'k').map(y=>y.k),exR(x),'r:'+x.id),
+rw:x=>{const w=pick(WORDS.filter(v=>v.roots.has(x.id)));return mcq(`Quelle racine se cache dans « ${w.m} » ?`,x.k,others(x,3,[...w.roots],'k').map(y=>y.k),exW(w),'r:'+x.id)},
+wd:w=>mcq(`Que veut dire « <b>${hl(w)}</b> » ?`,w.d,uniq([...shuffle(fam(w)).slice(0,1),...shuffle(near(w)),...shuffle(WORDS)],v=>v.d,3,[w.d]).map(v=>v.d),exW(w),'w:'+w.m,true),
+dw:w=>mcq(`Quel mot veut dire : « ${w.d} » ?`,w.m,uniq([...shuffle(fam(w)).slice(0,2),...shuffle(near(w)),...shuffle(WORDS)],v=>v.m,3,[w.m]).map(v=>v.m),exW(w),'w:'+w.m),
+ty:w=>({kind:'type',p:`Écris le mot qui veut dire : « ${w.d} »`,hint:`Indice : <span class="rt">${RB[w.o].k}</span> = ${RB[w.o].s} · ${w.m.length} lettres · commence par « ${w.m[0]} »`,ans:w.m,ex:exW(w),k:'w:'+w.m})};
+function qFor(it,o={}){const b=Math.max(0,box(it.k));
+if(it.t==='r')return Q[b<=1?pick(['rs','sr']):pick(['rs','sr','rw','rw'])](it.x);
+let f=b<=0?'wd':b===1?pick(['wd','dw']):b===2?pick(['dw','wd','dw']):pick(['ty','ty','dw']);if(o.noType&&f==='ty')f='dw';return Q[f](it.w)}
+function askQ(el,q,o={}){let done=false,gone=false;
+const go=()=>{if(gone)return;gone=true;KH=null;o.onNext&&o.onNext()};
+const fin=(ok,msg)=>{if(done)return;done=true;sfx(ok?'ok':'ko');o.onAnswer&&o.onAnswer(ok);
+if(q.kind==='mcq')el.querySelectorAll('.opt').forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add('good');else if(j===q.pk)b.classList.add('bad')});
+else{const i=el.querySelector('#ty');i.disabled=true;i.classList.add(ok?'good':'bad');el.querySelectorAll('.typed .btn').forEach(b=>b.disabled=true)}
+const fb=document.createElement('div');fb.className='fb '+(ok?'good':'bad');fb.innerHTML=`<span>${msg||(ok?pick(BRAVO):'Pas tout à fait.')} ${q.ex}</span>`+(o.auto&&ok?'':`<button class="btn" id="nx">${o.next||'Continuer'}</button>`);
+el.querySelector('.qwrap').appendChild(fb);
+if(o.auto&&ok)later(go,1100);else{const nx=fb.querySelector('#nx');nx.onclick=go;nx.focus();KH=e=>{if(e.key==='Enter'){go();return true}}}};
+el.innerHTML=`<div class="qwrap"><p class="q">${q.p}</p>${q.kind==='mcq'?`<div class="opts ${q.long?'one':''}">${q.o.map((h,j)=>`<button class="opt" data-j="${j}"><kbd>${j+1}</kbd><span>${h}</span></button>`).join('')}</div>`:`<form class="typed" id="tf"><input id="ty" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Écris le mot" aria-label="Ta réponse"><button class="btn">Valider</button><button type="button" class="btn line" id="idk">Je ne sais pas</button></form><p class="meta">${q.hint}</p>`}</div>`;
+if(q.kind==='mcq'){el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{q.pk=+b.dataset.j;fin(q.pk===q.a)});KH=e=>{if(!done&&/^[1-4]$/.test(e.key)){q.pk=+e.key-1;fin(q.pk===q.a);return true}}}
+else{const inp=el.querySelector('#ty');inp.focus();el.querySelector('#tf').onsubmit=e=>{e.preventDefault();const v=norm(inp.value).replace(/[^a-z]/g,''),a=norm(q.ans).replace(/[^a-z]/g,'');if(!v)return;if(v===a)fin(true,inp.value.trim()===q.ans?pick(BRAVO):`Oui ! Attention aux accents : « ${q.ans} ».`);else if(a.length>5&&lev(v,a)===1)fin(true,`Presque ! Ça s'écrit « ${q.ans} ».`);else fin(false,`C'était « ${q.ans} ».`)};el.querySelector('#idk').onclick=()=>fin(false,`C'était « ${q.ans} ».`)}
+return{force:()=>{q.pk=-1;fin(false,'Trop tard !')}}}
+
+const ix=(i,n)=>40+i*(560/n),iy=i=>i%2?60:76;
+function mapSVG(n){let s=`<svg class="sea" viewBox="0 0 640 122" role="img" aria-label="Carte de la traversée vers Ithaque"><rect width="640" height="122" fill="var(--sea)"/>`;
+for(let i=0;i<7;i++)s+=`<path d="M${i*96+10} ${22+(i%3)*34} q12 -6 24 0 t24 0" stroke="var(--wave)" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+for(let i=1;i<n;i++)s+=`<path d="M${ix(i-1,n)} ${iy(i-1)+10} L${ix(i,n)} ${iy(i)+10}" stroke="var(--wave)" stroke-width="2" stroke-dasharray="3 5"/>`;
+for(let i=0;i<=n;i++){const x=ix(i,n),y=iy(i),L=i===n;s+=`<ellipse id="is${i}" cx="${x}" cy="${y+10}" rx="${L?26:14}" ry="${L?11:7}" fill="var(--sand)"/>`;if(L)s+=`<rect x="${x-11}" y="${y-8}" width="22" height="11" fill="#f3e7d8" stroke="#1c1512" stroke-width="1"/><path d="M${x-14} ${y-8}L${x} ${y-17}L${x+14} ${y-8}Z" fill="#c4572a" stroke="#1c1512" stroke-width="1"/>`}
+s+=`<text x="${ix(n,n)}" y="${iy(n)+38}" text-anchor="middle" class="ith">Ithaque</text>`;
+return s+`<g id="ship" class="ship" style="transform:translate(${ix(0,n)}px,${iy(0)+3}px)"><path d="M-17 0 L17 0 L11 9 L-11 9Z" fill="#1c1512"/><path d="M0 -27 V0" stroke="#1c1512" stroke-width="2"/><path d="M1.5 -25 L16 -5 L1.5 -5Z" fill="#c4572a"/><path d="M-1.5 -23 L-12 -5 L-1.5 -5Z" fill="#f3e7d8"/></g></svg>`}
+function updMap(n,step,res){const sh=$('#ship');if(sh)sh.style.transform=`translate(${ix(Math.min(step,n),n)}px,${iy(Math.min(step,n))+3}px)`;res.forEach((ok,i)=>{const e=$('#is'+(i+1));if(e&&i+1<n)e.setAttribute('fill',ok?'var(--olive)':'var(--red)')})}
+
+const ody={
+start(){if(!need(1))return;const n=12;this.s={n,step:0,res:[],queue:[],newN:0,xp0:S.xp,missed:[],recent:[],combo:0};
+G.innerHTML=`<div class="bar"><span class="meta" id="ost"></span><span class="meta" id="oxp"></span></div><div class="mapbox">${mapSVG(n)}</div><div class="panel" id="qa"></div><p class="note">12 étapes jusqu'à Ithaque. Les nouveaux mots sont présentés avant d'être demandés, et chaque erreur revient un peu plus tard dans la traversée.</p>`;this.next()},
+pickItem(){const s=this.s,qi=s.queue.findIndex(q=>q.at<=s.step);if(qi>=0)return s.queue.splice(qi,1)[0].it;
+const items=allItems().filter(i=>!s.recent.includes(i.k)&&!s.queue.some(q=>q.it.k===i.k)),seen=items.filter(i=>S.items[i.k]),unseen=items.filter(i=>!S.items[i.k]);
+const due=shuffle(seen.filter(i=>S.items[i.k].due<=now())).sort((a,b)=>S.items[a.k].b-S.items[b.k].b);
+if(due.length&&(Math.random()<.6||!unseen.length||s.newN>=4))return pick(due.slice(0,5));
+if(unseen.length&&s.newN<4){s.newN++;const wk=unseen.filter(i=>i.t==='w'&&S.items['r:'+i.w.o]),rr=unseen.filter(i=>i.t==='r');return wk.length&&(Math.random()<.65||!rr.length)?pick(wk):rr.length?pick(rr):pick(unseen)}
+if(due.length)return pick(due.slice(0,5));
+if(s.queue.length){s.queue.sort((a,b)=>a.at-b.at);return s.queue.shift().it}
+const pool=seen.length?seen:allItems().filter(i=>S.items[i.k]);if(pool.length)return pick(pool.sort((a,b)=>box(a.k)-box(b.k)).slice(0,8));return pick(allItems())},
+next(){const s=this.s;updMap(s.n,s.step,s.res);$('#ost').textContent=s.step<s.n?`Étape ${s.step+1} sur ${s.n}`:'Arrivée !';$('#oxp').textContent=`+${S.xp-s.xp0} XP pendant ce voyage`;
+if(s.step>=s.n)return this.end();
+const it=this.pickItem();s.recent=[it.k,...s.recent].slice(0,4);
+if(!S.items[it.k])return this.intro(it);
+const q=qFor(it),qa=$('#qa');
+askQ(qa,q,{onAnswer:ok=>{rec(it.k,ok);s.res.push(ok);if(ok){s.combo++;if(s.combo%4===0){addXP(15);toast(`Série de ${s.combo} ! +15 XP`)}}else{s.combo=0;s.queue.push({it,at:s.step+3});s.missed.push(q.ex)}updMap(s.n,s.step+1,s.res)},onNext:()=>{s.step++;this.next()}})},
+intro(it){const s=this.s,qa=$('#qa');
+qa.innerHTML=it.t==='r'?`<div class="intro"><span class="tag">Nouvelle racine</span><div class="big">${it.x.r}</div><p class="q">veut dire « ${it.x.s} »</p><ul class="ex2">${it.x.w.slice(0,3).map(([m,d])=>`<li><b>${hl(WM.get(m))}</b> : ${d}</li>`).join('')}</ul><button class="btn" id="got">Compris !</button></div>`:
+`<div class="intro"><span class="tag">Nouveau mot</span><div class="big">${hl(it.w)}</div><p class="q">${it.w.d}</p><p class="why">${rootsTxt(it.w)}</p>${fam(it.w).length?`<p class="meta">Même famille : ${fam(it.w).slice(0,3).map(v=>hl(v)).join(', ')}</p>`:''}<button class="btn" id="got">Compris !</button></div>`;
+let gone=false;const go=()=>{if(gone)return;gone=true;S.items[it.k]={b:0,ok:0,ko:0,due:0,last:now()};save();s.queue.push({it,at:s.step+1});this.next()};
+$('#got').onclick=go;$('#got').focus();KH=e=>{if(e.key==='Enter'){go();return true}}},
+end(){const s=this.s,ok=s.res.filter(Boolean).length;addXP(ok===s.res.length?40:20);sfx('win');confetti();const miss=[...new Set(s.missed)];
+$('#qa').innerHTML=`<div class="center"><p class="q">Ithaque en vue !</p><div class="score">${ok}/${s.res.length}</div><p class="meta">+${S.xp-s.xp0} XP · grade ${RANKS[rankOf(S.xp)][1]}</p>${miss.length?`<h3 class="h3">À retenir</h3><ul class="review">${miss.map(e=>`<li>${e}</li>`).join('')}</ul>`:'<p>Aucune erreur, chapeau !</p>'}<p><button class="btn" id="re">Nouvelle traversée</button></p></div>`;
+$('#re').onclick=()=>this.start();KH=e=>{if(e.key==='Enter'){this.start();return true}}}};
+
+const cartes={deck:'w',dir:'f',n:0,cur:null,flip:false,
+items(){return this.deck==='r'?poolR().map(itR):poolW().map(itW)},
+start(){if(!need(1))return;this.next()},
+next(){this.cur=wItem(this.items(),this.cur&&this.cur.k);this.flip=false;this.render()},
+faces(){const it=this.cur,f=this.dir==='f';
+if(it.t==='r'){const x=it.x,ex=`<ul class="ex">${x.w.slice(0,4).map(([m,d])=>`<li><b>${hl(WM.get(m))}</b> : ${d}</li>`).join('')}</ul>`;
+return f?[`<div class="big">${x.r}</div><p class="hint">Que veut dire cette racine ?</p>`,`<div class="big mean">${x.s}</div>${ex}`]:[`<div class="big mean">${x.s}</div><p class="hint">Quelle racine grecque ?</p>`,`<div class="big">${x.r}</div>${ex}`]}
+const w=it.w,fm=fam(w).slice(0,3),extra=`<p class="why">${rootsTxt(w)}</p>${fm.length?`<p class="fam">Même famille : ${fm.map(v=>hl(v)).join(', ')}</p>`:''}`;
+return f?[`<div class="big">${hl(w)}</div><p class="hint">Que veut dire ce mot ? Aide-toi de la racine.</p>`,`<div class="big sm">${hl(w)}</div><p class="dbig">${w.d}</p>${extra}`]:[`<p class="dbig">« ${w.d} »</p><p class="hint">Quel est ce mot ? ${w.m.length} lettres, commence par « ${w.m[0]} »</p>`,`<div class="big">${hl(w)}</div><p class="dbig">${w.d}</p>${extra}`]},
+render(){const[fr,bk]=this.faces(),r=this.deck==='r',f=this.dir==='f',b=box(this.cur.k);
+G.innerHTML=`<div class="bar"><div class="seg" role="group" aria-label="Paquet"><button data-k="deck" data-v="w" aria-pressed="${!r}">Mots</button><button data-k="deck" data-v="r" aria-pressed="${r}">Racines</button></div><div class="seg" role="group" aria-label="Sens"><button data-k="dir" data-v="f" aria-pressed="${f}">${r?'Racine → sens':'Mot → définition'}</button><button data-k="dir" data-v="b" aria-pressed="${!f}">${r?'Sens → racine':'Définition → mot'}</button></div></div>
+<div class="card" id="fc" tabindex="0" role="button" aria-label="Retourner la carte"><div class="inner"><div class="face front">${fr}<span class="tap">Touche la carte pour la retourner</span></div><div class="face back">${bk}</div></div></div>
+<div class="row2"><button class="btn ko" id="ko" disabled>À revoir</button><button class="btn ok" id="ok" disabled>Je savais !</button></div><p class="note">${this.n} carte${this.n>1?'s':''} révisée${this.n>1?'s':''} · niveau de cette carte : ${Math.max(0,b)}/5. Espace pour retourner, ← à revoir, → je savais. Les cartes ratées reviennent plus souvent.</p>`;
+G.querySelector('#fc').onclick=()=>this.turn();
+G.querySelectorAll('.seg button').forEach(btn=>btn.onclick=()=>{this[btn.dataset.k]=btn.dataset.v;this.cur=null;this.next()});
+G.querySelector('#ko').onclick=()=>this.ans(false);G.querySelector('#ok').onclick=()=>this.ans(true);
+KH=e=>{if(e.key===' '||e.key==='Enter'){this.turn();return true}if(this.flip&&e.key==='ArrowLeft'){this.ans(false);return true}if(this.flip&&e.key==='ArrowRight'){this.ans(true);return true}}},
+turn(){this.flip=!this.flip;G.querySelector('#fc').classList.toggle('flipped',this.flip);G.querySelector('#ko').disabled=G.querySelector('#ok').disabled=!this.flip},
+ans(ok){sfx(ok?'ok':'ko');rec(this.cur.k,ok);this.n++;this.next()}};
+
+const assoc={
+start(){const ws=poolW();if(ws.length<4)return need(99);
+const fams=poolR().filter(x=>WORDS.filter(w=>w.o===x.id).length>=4);let set=[],title;
+if(fams.length&&Math.random()<.45){const x=pick(fams);set=shuffle(WORDS.filter(w=>w.o===x.id)).slice(0,5);title=`Famille ${x.k} (${x.s}) : attention aux nuances !`}
+else{const its=ws.map(itW),n=Math.min(5,ws.length);let g=0;while(set.length<n&&g++<500){const i=wItem(its);if(!set.includes(i.w))set.push(i.w)}title='Mélange de mots'}
+this.set=set;this.defs=shuffle(set);this.title=title;this.sw=null;this.sd=null;this.m=new Map();this.err=new Set();this.mist=0;this.t0=now();this.fl=null;this.render()},
+render(){const done=this.m.size===this.set.length;
+G.innerHTML=`<div class="bar"><span class="meta">${this.title}</span><span class="meta">${this.m.size}/${this.set.length} · ${this.mist} erreur${this.mist>1?'s':''}</span></div>
+<div class="panel"><p class="q sm">Relie chaque mot à sa définition</p><div class="chips">${this.set.map((w,i)=>{const n=this.m.get(w);return`<button class="chip ${n?'ok':''} ${this.sw===i?'sel':''} ${this.fl&&this.fl.w===i?'no':''}" data-i="${i}" ${n?'disabled':''}>${n?`<em>${n}</em>${hl(w)}`:w.m}</button>`}).join('')}</div>
+<div class="dlist">${this.defs.map((w,j)=>{const n=this.m.get(w);return`<button class="dopt ${n?'ok':''} ${this.sd===j?'sel':''} ${this.fl&&this.fl.d===j?'no':''}" data-j="${j}" ${n?'disabled':''}>${n?`<em>${n}</em><b>${hl(w)}</b> : `:''}${w.d}</button>`}).join('')}</div>
+${done?`<div class="fb good"><span>${this.mist?`Terminé avec ${this.mist} erreur${this.mist>1?'s':''}.`:'Sans faute, bravo !'} ${Math.round((now()-this.t0)/1000)} secondes.</span><button class="btn" id="nx">Manche suivante</button></div>`:'<p class="note">Touche un mot puis sa définition (ou l\'inverse).</p>'}</div>`;
+G.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{this.sw=+b.dataset.i;this.sd!==null?this.check():this.render()});
+G.querySelectorAll('.dopt').forEach(b=>b.onclick=()=>{this.sd=+b.dataset.j;this.sw!==null?this.check():this.render()});
+const nx=G.querySelector('#nx');if(nx){nx.onclick=()=>this.start();nx.focus();KH=e=>{if(e.key==='Enter'){this.start();return true}}}else KH=null},
+check(){const w=this.set[this.sw],j=this.sd;this.sw=this.sd=null;
+if(this.defs[j]===w){this.m.set(w,this.m.size+1);rec('w:'+w.m,!this.err.has(w));sfx('ok');if(this.m.size===this.set.length){addXP(this.mist?10:25);if(!this.mist){sfx('win');confetti()}}this.render()}
+else{this.mist++;this.err.add(w);sfx('ko');this.fl={w:this.set.indexOf(w),d:j};this.render();later(()=>{this.fl=null;this.render()},650)}}};
+
+function monster(f){const sh=`<ellipse cx="100" cy="184" rx="72" ry="7" fill="var(--shadow)"/>`;
+if(f==='cyc')return`<svg viewBox="0 0 200 192" role="img" aria-label="Le Cyclope">${sh}<path d="M28 188 Q32 122 100 117 Q168 122 172 188Z" fill="#7a4a2e"/><path d="M100 117 Q168 122 172 188 H120 Q128 140 100 117Z" fill="#5f3822"/><ellipse cx="41" cy="84" rx="10" ry="15" fill="#c98f58"/><ellipse cx="159" cy="84" rx="10" ry="15" fill="#a8743f"/><circle cx="100" cy="80" r="60" fill="#d9a066"/><path d="M100 20 A60 60 0 0 1 100 140 A44 60 0 0 0 100 20Z" fill="#b9814d" opacity=".5"/><path d="M92 23 L100 3 L108 23Z" fill="#efe3cf"/><circle cx="100" cy="72" r="25" fill="#fff"/><circle cx="100" cy="75" r="13" fill="#1d5fa6"/><circle cx="100" cy="75" r="6.5" fill="#111"/><circle cx="95" cy="69" r="4" fill="#fff"/><path d="M68 44 Q100 30 132 44" stroke="#3a2416" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M70 110 Q100 130 130 110 Q100 118 70 110Z" fill="#5a2418"/><path d="M84 113 L88 121 L93 114Z M107 114 L112 121 L116 113Z" fill="#fff"/></svg>`;
+if(f==='mino')return`<svg viewBox="0 0 200 192" role="img" aria-label="Le Minotaure">${sh}<path d="M30 188 Q34 128 100 124 Q166 128 170 188Z" fill="#4a2c1a"/><path d="M64 54 Q22 44 20 8 Q40 34 74 42Z" fill="#efe3cf"/><path d="M136 54 Q178 44 180 8 Q160 34 126 42Z" fill="#d8cbb4"/><ellipse cx="50" cy="70" rx="18" ry="9" transform="rotate(-20 50 70)" fill="#6b3f24"/><ellipse cx="150" cy="70" rx="18" ry="9" transform="rotate(20 150 70)" fill="#5a331d"/><path d="M58 52 Q100 30 142 52 L134 122 Q100 152 66 122Z" fill="#7b4a2b"/><path d="M100 36 Q142 40 142 52 L134 122 Q118 138 100 142Z" fill="#673c22" opacity=".7"/><path d="M70 80 L92 88 L74 93Z" fill="#c62828"/><path d="M130 80 L108 88 L126 93Z" fill="#c62828"/><path d="M68 72 L94 82 M132 72 L106 82" stroke="#2a170c" stroke-width="5" stroke-linecap="round"/><ellipse cx="100" cy="120" rx="29" ry="20" fill="#b07a52"/><ellipse cx="89" cy="119" rx="4.5" ry="7" fill="#3a2416"/><ellipse cx="111" cy="119" rx="4.5" ry="7" fill="#3a2416"/><circle cx="100" cy="137" r="8" fill="none" stroke="#e0b341" stroke-width="3.5"/></svg>`;
+if(f==='med'){let sn='';for(let i=0;i<9;i++){const a=Math.PI*(1.05+i*.1125),x0=100+44*Math.cos(a),y0=86+44*Math.sin(a),x1=100+78*Math.cos(a),y1=86+76*Math.sin(a),mx=(x0+x1)/2+10*Math.sin(a),my=(y0+y1)/2-10*Math.cos(a);sn+=`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x1.toFixed(1)} ${y1.toFixed(1)}" stroke="${i%2?'#3f7a2f':'#4f8f3a'}" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="${x1.toFixed(1)}" cy="${y1.toFixed(1)}" r="7" fill="#3a6e2a"/><circle cx="${(x1+2).toFixed(1)}" cy="${(y1-2).toFixed(1)}" r="1.8" fill="#f2d03b"/>`}
+return`<svg viewBox="0 0 200 192" role="img" aria-label="Méduse">${sh}<path d="M34 188 Q40 132 100 128 Q160 132 166 188Z" fill="#1d5fa6"/><path d="M100 128 Q160 132 166 188 H126 Q130 150 100 128Z" fill="#164a82"/>${sn}<circle cx="100" cy="92" r="46" fill="#8fbf7a"/><path d="M100 46 A46 46 0 0 1 100 138 A34 46 0 0 0 100 46Z" fill="#79a865" opacity=".7"/><ellipse cx="82" cy="88" rx="11" ry="8" fill="#f2d03b"/><ellipse cx="118" cy="88" rx="11" ry="8" fill="#f2d03b"/><ellipse cx="82" cy="88" rx="2.5" ry="7" fill="#111"/><ellipse cx="118" cy="88" rx="2.5" ry="7" fill="#111"/><path d="M70 76 L92 80 M130 76 L108 80" stroke="#2b4a1f" stroke-width="4" stroke-linecap="round"/><path d="M84 116 Q100 108 116 116" stroke="#2b4a1f" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`}
+const head=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><ellipse cx="0" cy="0" rx="24" ry="15" fill="#3d8a62"/><path d="M8 4 L30 10 L8 13Z" fill="#8b1e1e"/><path d="M12 6 L15 11 L18 7Z" fill="#fff"/><circle cx="-4" cy="-5" r="4.5" fill="#f2d03b"/><ellipse cx="-4" cy="-5" rx="1.3" ry="3.5" fill="#111"/></g>`;
+return`<svg viewBox="0 0 200 192" role="img" aria-label="L'Hydre">${sh}<path d="M62 176 Q36 120 50 64" stroke="#2f6b4f" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M100 172 Q110 110 100 40" stroke="#357a59" stroke-width="22" fill="none" stroke-linecap="round"/><path d="M138 176 Q166 120 152 64" stroke="#2f6b4f" stroke-width="20" fill="none" stroke-linecap="round"/><path d="M28 188 Q40 146 100 142 Q160 146 172 188Z" fill="#285c43"/>${head(54,58,-20)}${head(104,36,0)}${head(150,58,20)}</svg>`}
+const BOSS=[{n:'Le Cyclope',hp:8,t:14,f:'cyc'},{n:'Le Minotaure',hp:10,t:12,f:'mino'},{n:'Méduse',hp:12,t:11,f:'med'},{n:'L\'Hydre',hp:15,t:10,f:'hyd'}];
+const anim=(el,c)=>{if(!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
+const combat={
+boss(){const i=S.boss,b={...BOSS[Math.min(i,3)]};if(i>3){const k=i-3;b.hp+=k*3;b.t=Math.max(7,b.t-k);b.n+=` (niveau ${k+1})`}return b},
+start(){if(!need(1))return;const b=this.boss();
+G.innerHTML=`<div class="panel"><div class="arena"><div class="mon">${monster(b.f)}</div><div><p class="q">${b.n} te barre la route !</p><p>Chaque bonne réponse lui enlève 1 point de vie, et 2 dès que tu enchaînes 3 bonnes réponses. Chaque erreur te coûte un bouclier. Tu as ${b.t} secondes par question, sur les racines et sur les définitions.</p><p class="meta">${b.hp} points de vie contre tes 5 boucliers</p><button class="btn" id="go">Combattre</button></div></div><div class="trophies">${BOSS.map((x,i)=>`<span class="${S.boss>i?'won':''}">${S.boss>i?'Vaincu : ':''}${x.n}</span>`).join('')}</div></div>`;
+$('#go').onclick=()=>this.go();KH=e=>{if(e.key==='Enter'){this.go();return true}}},
+go(){stop();const b=this.boss();this.b=b;this.hp=b.hp;this.lives=5;this.streak=0;
+G.innerHTML=`<div class="fight"><div class="mon" id="mon">${monster(b.f)}</div><div><p class="bn">${b.n}</p><div class="hpbar"><i id="hp"></i></div><p class="meta" id="hpt"></p><div class="shields" id="sh" aria-label="Boucliers"></div></div></div><div class="tbar"><i id="tb" style="width:100%"></i></div><div class="panel" id="qa"></div>`;
+this.hud();this.ask()},
+hud(){$('#hp').style.width=Math.max(0,this.hp/this.b.hp*100)+'%';$('#hpt').textContent=`${Math.max(0,this.hp)} / ${this.b.hp} points de vie${this.streak>=2?' · coups critiques !':''}`;$('#sh').innerHTML=Array.from({length:5},(_,i)=>`<svg viewBox="0 0 20 24" class="shd ${i<this.lives?'':'lost'}"><path d="M10 1 L19 5 V12 C19 18 14 22 10 23 C6 22 1 18 1 12 V5Z"/></svg>`).join('')},
+ask(){const it=wItem(allItems()),q=qFor(it,{noType:true}),T=this.b.t*1000,t0=now(),tb=$('#tb');let tick=null;
+const h=askQ($('#qa'),q,{auto:true,onAnswer:ok=>{clearInterval(tick);rec(it.k,ok);
+if(ok){const d=this.streak>=2?2:1;this.streak++;this.hp-=d;anim($('#mon'),'hit');if(d>1)toast('Coup critique ! −2')}else{this.streak=0;this.lives--;anim($('.fight'),'hurt');sfx('hit')}this.hud()},
+onNext:()=>{if(this.hp<=0)this.win();else if(this.lives<=0)this.lose();else this.ask()}});
+tick=every(()=>{const r=1-(now()-t0)/T;tb.style.width=Math.max(0,r*100)+'%';if(r<=0){clearInterval(tick);h.force()}},100)},
+win(){const n=this.b.n;S.boss++;addXP(60);sfx('win');confetti();const nb=this.boss();
+G.innerHTML=`<div class="panel center"><p class="q">Victoire ! ${n} est vaincu.</p><div class="score">+60 XP</div><p>Prochain adversaire : <b>${nb.n}</b>, plus résistant et plus rapide.</p><button class="btn" id="go">Affronter ${nb.n}</button></div>`;$('#go').onclick=()=>this.start();KH=e=>{if(e.key==='Enter'){this.start();return true}}},
+lose(){G.innerHTML=`<div class="panel center"><div class="mon" style="max-width:180px;margin:0 auto">${monster(this.b.f)}</div><p class="q">${this.b.n} a gagné cette fois.</p><p>Les questions ratées reviendront plus souvent dans l'Odyssée et les cartes. Prends ta revanche !</p><button class="btn" id="go">Revanche</button></div>`;$('#go').onclick=()=>this.go();KH=e=>{if(e.key==='Enter'){this.go();return true}}}};
+
+const chrono={
+gen(){const truth=Math.random()<.5,r=Math.random();
+if(r<.35){const x=wItem(poolR().map(itR)).x,f=others(x,1,null,'s')[0];return{h:`<span class="rt">${x.k}</span> veut dire « ${truth?x.s:f.s} »`,truth,k:'r:'+x.id,ex:exR(x)}}
+if(r<.6){const w=pick(poolW()),x=RB[w.o],f=others(x,1,[...w.roots],'s')[0];return{h:`Dans « ${w.m} », une racine veut dire « ${truth?x.s:f.s} »`,truth,k:'r:'+x.id,ex:exW(w)}}
+const w=wItem(poolW().map(itW)).w,f=uniq([...shuffle(fam(w)),...shuffle(WORDS)],v=>v.d,1,[w.d])[0];return{h:`« ${w.m} » veut dire : ${truth?w.d:f.d}`,truth,k:'w:'+w.m,ex:exW(w)}},
+start(){if(!need(1))return;this.state='idle';this.render()},
+go(){stop();this.state='run';this.score=0;this.streak=0;this.left=60;this.miss=[];this.n=0;this.cur=this.gen();this.render();
+const t0=now();every(()=>{this.left=Math.max(0,60-(now()-t0)/1000);const b=$('.tbar i');if(b)b.style.width=(this.left/60*100)+'%';const c=$('#left');if(c)c.textContent=Math.ceil(this.left)+' s';if(this.left<=0&&this.state==='run')this.end()},100)},
+ans(v){if(this.state!=='run')return;const c=this.cur,ok=v===c.truth;this.n++;rec(c.k,ok);sfx(ok?'ok':'ko');
+if(ok){this.streak++;this.score+=1+Math.floor(this.streak/5)}else{this.streak=0;this.miss.push(c)}this.cur=this.gen();this.render(ok?'g':'b')},
+render(fl){
+if(this.state==='idle'){G.innerHTML=`<div class="panel center"><p class="q">60 secondes, vrai ou faux ?</p><p>Racines, mots et définitions. Attention, les fausses définitions viennent souvent de la même famille ! Toutes les 5 bonnes réponses d'affilée, chaque point compte double, puis triple.</p><p class="meta">Record : ${S.best.chrono} points</p><button class="btn" id="go">C'est parti !</button><p class="note">Clavier : ← ou V pour vrai, → ou F pour faux.</p></div>`;$('#go').onclick=()=>this.go();KH=e=>{if(e.key==='Enter'||e.key===' '){this.go();return true}};return}
+G.innerHTML=`<div class="bar"><span class="meta" id="left">${Math.ceil(this.left)} s</span><span class="meta">${this.score} points${this.streak>=5?' · série de '+this.streak+' !':''}</span></div><div class="tbar"><i style="width:${this.left/60*100}%"></i></div><div class="stmt ${fl?'flash-'+fl:''}">${this.cur.h}</div><div class="vf"><button class="btn ok" id="v">Vrai</button><button class="btn ko" id="f">Faux</button></div>`;
+$('#v').onclick=()=>this.ans(true);$('#f').onclick=()=>this.ans(false);
+KH=e=>{const k=e.key.toLowerCase();if(k==='arrowleft'||k==='v'){this.ans(true);return true}if(k==='arrowright'||k==='f'){this.ans(false);return true}}},
+end(){stop();this.state='done';const nb=this.score>S.best.chrono;if(nb){S.best.chrono=this.score;save();sfx('win');confetti()}addXP(Math.floor(this.score/2));
+G.innerHTML=`<div class="panel center"><div class="score">${this.score}</div><p class="q" style="margin:8px 0 4px">${nb?'Nouveau record !':'points · record '+S.best.chrono}</p><p class="meta">${this.n-this.miss.length} bonnes réponses sur ${this.n}</p>${this.miss.length?`<h3 class="h3">À retenir</h3><ul class="review">${[...new Set(this.miss.map(c=>c.ex))].map(e=>`<li>${e}</li>`).join('')}</ul>`:''}<p><button class="btn" id="re">Rejouer</button></p></div>`;
+$('#re').onclick=()=>this.go();KH=e=>{if(e.key==='Enter'){this.go();return true}}}};
+
+const intrus={streak:0,
+start(){const c=poolR().filter(x=>WORDS.filter(w=>w.roots.has(x.id)).length>=3);if(!c.length)return need(99);
+const T=wItem(c.map(itR),this.T&&'r:'+this.T.id).x,own=shuffle(WORDS.filter(w=>w.roots.has(T.id))).slice(0,3),cand=WORDS.filter(w=>!w.roots.has(T.id)),cf=confOf(T.id),conf=cand.filter(w=>[...w.roots].some(r=>cf.includes(r)));
+this.T=T;this.int=conf.length&&Math.random()<.75?pick(conf):pick(cand);this.opts=shuffle([...own,this.int]);this.pk=null;this.render()},
+render(){const T=this.T,d=this.pk!==null;
+G.innerHTML=`<div class="bar"><span class="meta">Série : ${this.streak} · record ${S.best.intrus}</span></div><div class="panel"><p class="q">Quel mot ne contient <b>pas</b> la racine <span class="rt">${T.k}</span> (${T.s}) ?</p>
+<div class="words opts">${this.opts.map((w,j)=>`<button class="opt word ${d?(w===this.int?'good':w===this.pk?'bad':''):''}" data-o="${j}" ${d?'disabled':''}>${d?hl(w):w.m}${d?`<small>${w.d}</small>`:''}</button>`).join('')}</div>
+${d?`<div class="fb ${this.pk===this.int?'good':'bad'}"><span>${this.pk===this.int?'Bien vu !':'Non !'} L'intrus est « ${this.int.m} » : ${rootsTxt(this.int)}.</span><button class="btn" id="nx">Suivant</button></div>`:''}</div>`;
+G.querySelectorAll('.opt').forEach(b=>b.onclick=()=>this.ans(+b.dataset.o));const nx=G.querySelector('#nx');if(nx){nx.onclick=()=>this.start();nx.focus()}
+KH=e=>{if(!d&&/^[1-4]$/.test(e.key)){this.ans(+e.key-1);return true}if(d&&e.key==='Enter'){this.start();return true}}},
+ans(j){if(this.pk)return;this.pk=this.opts[j];const ok=this.pk===this.int;sfx(ok?'ok':'ko');rec('r:'+this.T.id,ok);this.streak=ok?this.streak+1:0;if(this.streak>S.best.intrus){S.best.intrus=this.streak;save()}this.render()}};
+
+const LV=[[40,56,-35,1],[80,50,30,-1],[120,46,-30,1],[160,43,28,-1],[200,41,-28,1],[240,40,26,-1],[280,40,-20,1]];
+const pendu={streak:0,
+start(){if(!need(1))return;const c=poolW().filter(w=>w.m.length>=5&&(!this.w||w!==this.w));this.w=wItem((c.length?c:WORDS).map(itW)).w;this.L=norm(this.w.m).toUpperCase();this.g=new Set();this.miss=0;this.hint=false;this.over=null;this.render()},
+guess(l){if(this.over||this.g.has(l))return;this.g.add(l);if(!this.L.includes(l)){this.miss++;sfx('ko')}
+if([...this.L].every(c=>this.g.has(c)))this.fin(true);else if(this.miss>=7)this.fin(false);else this.render()},
+fin(ok){this.over=ok?'win':'lose';sfx(ok?'win':'hit');rec('w:'+this.w.m,ok);if(ok&&!this.hint)addXP(10);this.streak=ok?this.streak+1:0;if(this.streak>S.best.pendu){S.best.pendu=this.streak;save()}this.render()},
+render(){const w=this.w,x=RB[w.o],o=this.over;
+const leaves=LV.map(([cx,cy,a,s],i)=>`<g transform="translate(${cx} ${cy+s*12}) rotate(${a})"><ellipse class="leaf ${i<this.miss?'gone':''}" cx="0" cy="0" rx="19" ry="7.5"/></g>`).join('');
+G.innerHTML=`<div class="bar"><span class="meta">${7-this.miss} feuille${7-this.miss>1?'s':''} d'olivier</span><span class="meta">Série : ${this.streak} · record ${S.best.pendu}</span></div>
+<div class="panel"><svg class="branch" viewBox="0 0 310 100" role="img" aria-label="${7-this.miss} feuilles restantes"><path d="M8 62 Q150 28 302 40" fill="none" stroke="var(--soft)" stroke-width="4" stroke-linecap="round"/>${leaves}<circle cx="60" cy="60" r="5" fill="var(--ink)"/><circle cx="178" cy="50" r="5" fill="var(--ink)"/><circle cx="256" cy="45" r="5" fill="var(--ink)"/></svg>
+<p class="def">« ${w.d} »</p>
+<div class="slots">${[...w.m].map((c,i)=>`<span class="${!this.g.has(this.L[i])&&o?'rev':''}">${o||this.g.has(this.L[i])?c.toUpperCase():''}</span>`).join('')}</div>
+${o?`<div class="fb ${o==='win'?'good':'bad'}"><span>${o==='win'?'Trouvé !':'Perdu.'} ${exW(w)}</span><button class="btn" id="nx">Mot suivant</button></div>`:
+`<p class="center" style="margin:0">${this.hint?`<span class="why">Indice : <span class="rt">${x.k}</span> = ${x.s}</span>`:'<button class="btn line" id="hint">Indice : la racine</button>'}</p>
+<div class="keys">${['AZERTYUIOP','QSDFGHJKLM','WXCVBN'].map(r=>`<div class="krow">${[...r].map(l=>`<button class="key ${this.g.has(l)?(this.L.includes(l)?'in':'out'):''}" data-l="${l}" ${this.g.has(l)?'disabled':''}>${l}</button>`).join('')}</div>`).join('')}</div>`}</div>`;
+G.querySelectorAll('.key').forEach(b=>b.onclick=()=>this.guess(b.dataset.l));
+const h=G.querySelector('#hint');if(h)h.onclick=()=>{this.hint=true;this.render()};
+const nx=G.querySelector('#nx');if(nx){nx.onclick=()=>this.start();nx.focus()}
+KH=e=>{if(this.over&&e.key==='Enter'){this.start();return true}const l=norm(e.key).toUpperCase();if(!this.over&&/^[A-Z]$/.test(l)){this.guess(l);return true}}}};
+
+const memory={mode:'w',
+start(){const w=this.mode==='w';if(w?poolW().length<5:poolR().length<6)return need(99);
+if(w){const set=[],its=poolW().map(itW);let g=0;while(set.length<5&&g++<500){const i=wItem(its);if(!set.includes(i.w))set.push(i.w)}this.np=5;this.tiles=shuffle(set.flatMap(v=>[{id:v.m,t:v.m,c:'r',k:'w:'+v.m},{id:v.m,t:v.d,c:'s',k:'w:'+v.m}]))}
+else{const p=uniq(shuffle(poolR()),x=>x.s,6,[]);this.np=6;this.tiles=shuffle(p.flatMap(x=>[{id:x.id,t:x.k,c:'r',k:'r:'+x.id},{id:x.id,t:x.s,c:'s',k:'r:'+x.id}]))}
+this.open=[];this.found=new Set();this.moves=0;this.lock=false;this.miss=false;this.t0=now();this.render()},
+render(){const won=this.found.size===this.np,w=this.mode==='w';
+G.innerHTML=`<div class="bar"><div class="seg" role="group" aria-label="Type de paires"><button data-v="w" aria-pressed="${w}">Mot + définition</button><button data-v="r" aria-pressed="${!w}">Racine + sens</button></div><span class="meta">${this.moves} coup${this.moves>1?'s':''} · ${this.found.size}/${this.np} paires</span></div>
+<div class="grid ${w?'long':''}">${this.tiles.map((t,i)=>{const f=this.found.has(t.id),o=this.open.includes(i);return`<button class="tile ${t.c} ${f?'found':o?'open':''} ${o&&this.miss?'miss':''}" data-i="${i}" aria-label="${f||o?t.t:'Carte cachée'}">${f||o?t.t:''}</button>`}).join('')}</div>
+${won?`<div class="fb good"><span>Bravo ! ${this.np} paires en ${this.moves} coups et ${Math.round((now()-this.t0)/1000)} secondes.</span><button class="btn" id="re">Nouvelle partie</button></div>`:'<p class="note">Retourne deux cartes qui vont ensemble.</p>'}`;
+G.querySelectorAll('.tile').forEach(b=>b.onclick=()=>this.flip(+b.dataset.i));
+G.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{this.mode=b.dataset.v;stop();this.start()});
+const re=G.querySelector('#re');if(re){re.onclick=()=>this.start();re.focus()}KH=null},
+flip(i){if(this.lock||this.open.includes(i)||this.found.has(this.tiles[i].id))return;this.open.push(i);this.miss=false;
+if(this.open.length===2){this.moves++;const[a,b]=this.open.map(j=>this.tiles[j]);
+if(a.id===b.id){this.found.add(a.id);rec(a.k,true);sfx('ok');this.open=[];if(this.found.size===this.np){addXP(15);sfx('win')}}
+else{this.miss=true;this.lock=true;later(()=>{this.open=[];this.miss=false;this.lock=false;this.render()},1300)}}
+this.render()}};
+
+const dots=k=>{const b=Math.max(0,box(k));return`<span class="dots5" title="Niveau ${b} sur 5">${[1,2,3,4,5].map(i=>`<i class="${b>=i?'f':''}"></i>`).join('')}</span>`};
+const fiche={q:'',
+start(){G.innerHTML=`<div class="tools"><input id="fq" type="search" placeholder="Chercher une racine, un sens ou un mot" aria-label="Chercher"><button class="btn line" id="all">Tout cocher</button><button class="btn line" id="none">Tout décocher</button></div><p class="note" style="margin:0 0 6px">Les racines cochées sont utilisées dans les jeux. Les points verts montrent le niveau de chaque racine et de chaque mot (5 = bien su).</p><div id="fl"></div>`;
+const i=$('#fq');i.value=this.q;i.oninput=()=>{this.q=i.value;this.list()};
+$('#all').onclick=()=>{S.sel=D.map(x=>x.id);save();this.list()};$('#none').onclick=()=>{S.sel=[];save();this.list()};this.list();KH=null},
+list(){const q=norm(this.q.trim()),L=D.filter(x=>!q||norm(x.r+' '+x.s+' '+x.w.map(w=>w[0]).join(' ')).includes(q)),el=$('#fl');
+el.innerHTML=L.length?L.map(x=>`<section class="root"><div class="rh"><label><input type="checkbox" data-id="${x.id}" ${S.sel.includes(x.id)?'checked':''}><span class="rt">${x.r}</span><span class="mean">${x.s}</span></label>${dots('r:'+x.id)}<button class="only" data-o="${x.id}">Seulement celle-ci</button></div><dl>${x.w.map(([m,d])=>`<dt>${hl(WM.get(m))}${dots('w:'+m)}</dt><dd>${d}</dd>`).join('')}</dl></section>`).join(''):'<p class="empty">Rien trouvé pour cette recherche.</p>';
+el.querySelectorAll('input[type=checkbox]').forEach(c=>c.onchange=()=>{S.sel=c.checked?[...new Set([...S.sel,c.dataset.id])]:S.sel.filter(i=>i!==c.dataset.id);save()});
+el.querySelectorAll('.only').forEach(b=>b.onclick=()=>{S.sel=[b.dataset.o];save();this.list();toast(`Seule ${RB[b.dataset.o].k} est cochée`)})}};
+
+const GAMES={odyssee:ody,cartes,assoc,combat,chrono,intrus,pendu,memory,fiche};
+const TABS=[['odyssee','Odyssée'],['cartes','Cartes'],['assoc','Relie'],['combat','Combat'],['chrono','Chrono'],['intrus','L\'intrus'],['pendu','Mot mystère'],['memory','Memory'],['fiche','Fiche']];
+const nav=$('#nav');nav.innerHTML=TABS.map(([id,l])=>`<a href="#${id}" data-t="${id}">${l}</a>`).join('');
+function show(){let t=location.hash.slice(1);if(!GAMES[t])t=GAMES[S.tab]?S.tab:'odyssee';stop();S.tab=t;save();
+nav.querySelectorAll('a').forEach(a=>{a.removeAttribute('aria-current');if(a.dataset.t===t){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'nearest'})}});GAMES[t].start()}
+$('#snd').onclick=()=>{S.sound=!S.sound;save();hdr();if(S.sound)sfx('ok')};
+function boot(d){try{let j=d&&d.items?d:JSON.parse(localStorage.getItem(KEY)||'null');
+if(!j){const o=JSON.parse(localStorage.getItem('racines-grecques-v1')||'null');if(o){j={sel:o.sel,items:{}};for(const[id,t]of Object.entries(o.stats||{}))if(RB[id])j.items['r:'+id]={b:Math.min(3,Math.floor(t.ok/2)),ok:t.ok,ko:t.ko,due:0,last:0};S.xp=Object.values(o.stats||{}).reduce((a,t)=>a+t.ok*5,0)}}
+if(j)S={...S,...j,best:{...S.best,...(j.best||{})}}}catch(e){}
+$('#sub').textContent=`De GÉRONT- à -LOG- · ${D.length} racines, ${WORDS.length} mots`;
+hdr();window.addEventListener('hashchange',show);show()}
+try{window.claude?.hot?.snapshot?.(()=>S)}catch(e){}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
